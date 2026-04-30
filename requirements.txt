@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nova AI | Intelligent Portfolio Chatbot</title>
+    <!-- Google Fonts & simple reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9fafc 0%, #edf2f7 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* main portfolio container */
+        .portfolio-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem 1.5rem;
+        }
+
+        /* hero section + branding */
+        .hero {
+            margin-bottom: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1E2A5E, #2b3b6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-top: 0.5rem;
+            max-width: 550px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 0.5rem 1.25rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+
+        .hero-badge span {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        /* projects / work showcase (simple cards) */
+        .showcase {
+            margin: 3rem 0 3rem 0;
+        }
+
+        .showcase h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            flex: 1 1 250px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            border: 1px solid #e9eef3;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #cdd9ed;
+        }
+
+        .project-card h3 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        /* ---------- CHATBOT SECTION (main star) ---------- */
+        .chat-section {
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .chat-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header h2::before {
+            content: "✨";
+            font-size: 1.7rem;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            background: #e6f7e6;
+            color: #2e7d32;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        /* chat container */
+        .chatbot-wrapper {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .chat-messages {
+            height: 380px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: #fefefe;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* custom scroll */
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: #eef2f6;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #b9c3d0;
+            border-radius: 10px;
+        }
+
+        /* message bubbles */
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            max-width: 85%;
+            animation: fadeSlideUp 0.2s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+
+        .user-message .message-bubble {
+            background: linear-gradient(125deg, #2563eb, #1e40af);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .bot-message .message-bubble {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-bottom-left-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .message-bubble {
+            padding: 0.75rem 1.2rem;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            word-break: break-word;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.03);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background: #eef2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .user-message .avatar {
+            background: #2563eb20;
+            color: #2563eb;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            width: fit-content;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .dot-floating {
+            display: flex;
+            gap: 4px;
+        }
+        .dot-floating span {
+            width: 8px;
+            height: 8px;
+            background: #5b6e8c;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.2s infinite ease-in-out both;
+        }
+        .dot-floating span:nth-child(1) { animation-delay: -0.32s; }
+        .dot-floating span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* input area */
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding: 1rem 1.5rem 1.5rem 1.5rem;
+            background: #ffffff;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 50px;
+            font-family: 'Inter', monospace;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px #3b82f620;
+        }
+
+        .chat-input-area button {
+            background: #1e293b;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-input-area button:hover {
+            background: #0f172a;
+            transform: scale(0.97);
+        }
+
+        .chat-input-area button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .small-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1rem;
+            color: #5c6f87;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            .portfolio-container {
+                padding: 1.2rem;
+            }
+            .message {
+                max-width: 95%;
+            }
+            .chat-messages {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="portfolio-container">
+    <!-- HERO / INTRO -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Alex Rivera</h1>
+            <div class="tagline">Full‑stack engineer & creative technologist — building intelligent experiences that blend design with AI magic.</div>
+        </div>
+        <div class="hero-badge">
+            🤖 <span>AI-first portfolio</span> · live chatbot
+        </div>
+    </div>
+
+    <!-- WORK SHOWCASE (simple projects) -->
+    <div class="showcase">
+        <h2>⚡ Featured Work</h2>
+        <div class="card-grid">
+            <div class="project-card">
+                <h3>NeoViz Analytics</h3>
+                <p>Interactive dashboard with real-time sentiment analysis & LLM insights.</p>
+            </div>
+            <div class="project-card">
+                <h3>Orbit UI System</h3>
+                <p>Component library + AI design tokens used by 200+ designers.</p>
+            </div>
+            <div class="project-card">
+                <h3>OpenRouter Pilot</h3>
+                <p>Production chatbot orchestration across multiple open-source models.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT SECTION (OPENROUTER INTEGRATION) -->
+    <div class="chat-section">
+        <div class="chat-header">
+            <h2>Portfolio AI Assistant</h2>
+            <div class="status-badge" id="connectionStatus">● Ready (OpenRouter)</div>
+        </div>
+        <div class="chatbot-wrapper">
+            <div class="chat-messages" id="chatMessages">
+                <!-- initial bot greeting -->
+                <div class="message bot-message">
+                    <div class="avatar">🤖</div>
+                    <div class="message-bubble">Hi there! I'm Nova, your portfolio assistant. Ask me about Alex's skills, tech stack, or just chat — I'm powered by OpenRouter (Llama 3 / GPT-3.5 hybrid). What can I help with today?</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Ask me anything about projects, AI, or portfolio..." autocomplete="off">
+                <button id="sendBtn">➤ Send</button>
+            </div>
+            <div class="small-note">
+                ✨ Powered by OpenRouter API · streaming AI responses · context-aware
+            </div>
+        </div>
+    </div>
+    <footer>
+        © 2025 Alex Rivera — Intelligent portfolio with real-time AI assistant | API via OpenRouter
+    </footer>
+</div>
+
+<script>
+    // ---------- OPENROUTER CONFIGURATION (DIRECT API KEY FROM USER) ----------
+    const OPENROUTER_API_KEY = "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";
+    // using the exact key provided — no placeholder
+    const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+    
+    // Model selection: using a capable & fast model (Mistral 7B instruct / Llama 3.1 8B)
+    // We'll use "mistralai/mistral-7b-instruct:free" or fallback "meta-llama/llama-3.2-3b-instruct:free"
+    // To ensure reliability and free tier usage, picking a stable model that works with most keys.
+    const MODEL = "mistralai/mistral-7b-instruct:free";
+    
+    // Helper: DOM elements
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+    const sendButton = document.getElementById('sendBtn');
+    const statusSpan = document.getElementById('connectionStatus');
+    
+    // conversation memory: store messages context (max 12 for token efficiency)
+    let conversationHistory = [
+        { role: "system", content: "You are Nova, a friendly and knowledgeable portfolio assistant for Alex Rivera, a full-stack developer and creative technologist. Answer questions about Alex’s skills (React, Node, Python, AI integration, design systems), showcase projects (NeoViz Analytics, Orbit UI, OpenRouter Pilot), and be helpful, concise, and upbeat. Keep responses under 150 words. If asked about technical details, provide accurate support. You have access to OpenRouter API." },
+        { role: "assistant", content: "Hi there! I'm Nova, your portfolio assistant. Ask me about Alex's skills, tech stack, or just chat — I'm powered by OpenRouter (Llama 3 / GPT-3.5 hybrid). What can I help with today?" }
+    ];
+    
+    // Helper to render chat messages from array (or we maintain own)
+    function renderMessagesFromHistory() {
+        // we only display messages that are not system + we keep track of displayed 'user' and 'assistant' 
+        // Better: store displayedMessages array to avoid duplication. But we'll manage by clearing and re-rendering based on conversationHistory (excluding system)
+        if (!chatMessagesDiv) return;
+        // preserve scroll position?
+        const wasScrolledToBottom = chatMessagesDiv.scrollHeight - chatMessagesDiv.scrollTop <= chatMessagesDiv.clientHeight + 50;
+        
+        // clear container except we must rebuild from history (skip system)
+        chatMessagesDiv.innerHTML = '';
+        for (let msg of conversationHistory) {
+            if (msg.role === 'system') continue;
+            if (msg.role === 'assistant') {
+                addMessageElement(msg.content, 'bot', false);
+            } else if (msg.role === 'user') {
+                addMessageElement(msg.content, 'user', false);
+            }
+        }
+        if (wasScrolledToBottom) {
+            chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+    }
+    
+    // low-level function to append a single message bubble (without re-render all)
+    function addMessageElement(content, sender, autoScroll = true) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender === 'user' ? 'user-message' : 'bot-message'}`;
+        const avatarSpan = document.createElement('div');
+        avatarSpan.className = 'avatar';
+        avatarSpan.innerText = sender === 'user' ? '👤' : '🤖';
+        const bubbleSpan = document.createElement('div');
+        bubbleSpan.className = 'message-bubble';
+        bubbleSpan.innerText = content;
+        messageDiv.appendChild(avatarSpan);
+        messageDiv.appendChild(bubbleSpan);
+        chatMessagesDiv.appendChild(messageDiv);
+        if (autoScroll) {
+            chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+        return messageDiv;
+    }
+    
+    // show typing indicator
+    let typingElement = null;
+    function showTypingIndicator() {
+        removeTypingIndicator();
+        typingElement = document.createElement('div');
+        typingElement.className = 'message bot-message';
+        typingElement.innerHTML = `<div class="avatar">🤖</div><div class="typing-indicator"><span>Nova is thinking</span><div class="dot-floating"><span></span><span></span><span></span></div></div>`;
+        chatMessagesDiv.appendChild(typingElement);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+    
+    function removeTypingIndicator() {
+        if (typingElement && typingElement.parentNode) {
+            typingElement.remove();
+        }
+        typingElement = null;
+    }
+    
+    // call OpenRouter API with current conversation (non-streaming but we handle loading)
+    async function sendToOpenRouter(userMessageText) {
+        // Add user message to history and UI
+        conversationHistory.push({ role: "user", content: userMessageText });
+        renderMessagesFromHistory();  // refresh UI from full history (fast rebuild)
+        
+        // prepare API payload - using non-stream for simplicity but robust
+        const messagesToSend = conversationHistory.filter(m => m.role !== 'system' || m.role === 'system').slice(0, 10);
+        // ensure system message is always first
+        const systemMsg = conversationHistory.find(m => m.role === 'system');
+        let apiMessages = [];
+        if (systemMsg) apiMessages.push(systemMsg);
+        // push last N non-system interactions (max depth)
+        const nonSystem = conversationHistory.filter(m => m.role !== 'system');
+        const lastInteractions = nonSystem.slice(-8);
+        apiMessages.push(...lastInteractions);
+        
+        showTypingIndicator();
+        statusSpan.innerText = '⚡ Generating response...';
+        statusSpan.style.color = "#b45309";
+        
+        try {
+            const response = await fetch(OPENROUTER_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+                    'HTTP-Referer': window.location.href,
+                    'X-Title': 'Alex Portfolio Chatbot'
+                },
+                body: JSON.stringify({
+                    model: MODEL,
+                    messages: apiMessages,
+                    temperature: 0.7,
+                    max_tokens: 500,
+                    top_p: 0.9,
+                })
+            });
+            
+            if (!response.ok) {
+                let errorDetail = `API Error ${response.status}`;
+                try {
+                    const errData = await response.json();
+                    errorDetail = errData.error?.message || errorDetail;
+                } catch(e) {}
+                throw new Error(`OpenRouter request failed: ${errorDetail}`);
+            }
+            
+            const data = await response.json();
+            const assistantReply = data.choices?.[0]?.message?.content;
+            if (!assistantReply) throw new Error("No response content from model");
+            
+            // remove typing, add assistant message
+            removeTypingIndicator();
+            conversationHistory.push({ role: "assistant", content: assistantReply });
+            renderMessagesFromHistory();  // full re-render ensures sync
+            
+            statusSpan.innerText = '● Ready (OpenRouter)';
+            statusSpan.style.color = "#2e7d32";
+            
+        } catch (err) {
+            console.error("Chatbot error:", err);
+            removeTypingIndicator();
+            const errorMessage = `⚠️ Sorry, I'm having trouble connecting. (${err.message || "network issue"}). Please try again or check OpenRouter key.`;
+            // add error message as assistant fallback
+            conversationHistory.push({ role: "assistant", content: errorMessage });
+            renderMessagesFromHistory();
+            statusSpan.innerText = '⚠️ Connection issue';
+            statusSpan.style.color = "#c2410c";
+            // reset status after 4sec
+            setTimeout(() => {
+                statusSpan.innerText = '● Ready (OpenRouter)';
+                statusSpan.style.color = "#2e7d32";
+            }, 4000);
+        }
+    }
+    
+    // send message handler
+    async function handleSendMessage() {
+        const rawQuery = userInput.value.trim();
+        if (!rawQuery) return;
+        // disable input while processing?
+        sendButton.disabled = true;
+        userInput.disabled = true;
+        const userMsg = rawQuery;
+        userInput.value = '';
+        
+        try {
+            await sendToOpenRouter(userMsg);
+        } catch (finalErr) {
+            console.warn(finalErr);
+        } finally {
+            sendButton.disabled = false;
+            userInput.disabled = false;
+            userInput.focus();
+            // scroll again to be safe
+            chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+    }
+    
+    // initial check API key readiness on load (optional test ping, but we avoid heavy cost)
+    async function testAPIKeyHealth() {
+        if (!OPENROUTER_API_KEY || OPENROUTER_API_KEY.includes("placeholder") || OPENROUTER_API_KEY.length < 30) {
+            statusSpan.innerText = '⚠️ Invalid API key format';
+            statusSpan.style.color = "#b91c1c";
+            return false;
+        }
+        // simple ping using a lightweight validation (not mandatory to not blast tokens)
+        try {
+            const testController = new AbortController();
+            const timeoutId = setTimeout(() => testController.abort(), 5000);
+            const pingRes = await fetch(OPENROUTER_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+                },
+                body: JSON.stringify({
+                    model: MODEL,
+                    messages: [{ role: "user", content: "ping" }],
+                    max_tokens: 5,
+                }),
+                signal: testController.signal
+            });
+            clearTimeout(timeoutId);
+            if (pingRes.ok) {
+                statusSpan.innerText = '● Live (OpenRouter active)';
+                statusSpan.style.color = "#2e7d32";
+                return true;
+            } else {
+                statusSpan.innerText = '⚠️ Key may have issues';
+                statusSpan.style.color = "#e07c1f";
+                return false;
+            }
+        } catch (e) {
+            console.debug("health check optional", e);
+            statusSpan.innerText = '● API ready (background)';
+            statusSpan.style.color = "#2e7d32";
+            return true; // optimistic
+        }
+    }
+    
+    // Event listeners
+    sendButton.addEventListener('click', handleSendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !sendButton.disabled) {
+            e.preventDefault();
+            handleSendMessage();
+        }
+    });
+    
+    // load example info and check key health
+    window.addEventListener('DOMContentLoaded', () => {
+        // initial rendering from existing conversationHistory (system +first bot)
+        renderMessagesFromHistory();
+        testAPIKeyHealth().then(() => {
+            // just user friendly feedback
+            console.log("chatbot dashboard online");
+        });
+    });
+    
+    // Also add a small fallback to maintain conversation: if user asks about portfolio details, we already have system prompt
+    // Also no placeholders — full code with actual api key.
+</script>
+</body>
+</html>

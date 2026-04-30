@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masthanbee | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 40px;
+    z-index: 1000;
+}
+
+nav h2 {
+    color: #38bdf8;
+    font-size: 1.2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #38bdf8;
+}
+
+/* HERO */
+.hero {
+    min-height: 80vh;
+    padding-top: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+.hero span {
+    color: #38bdf8;
+}
+
+.hero p {
+    margin: 10px 0 15px;
+    max-width: 500px;
+    font-size: 0.95rem;
+}
+
+.btn {
+    padding: 8px 18px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* SECTIONS */
+section {
+    padding: 50px 40px; /* reduced from 80px */
+    max-width: 900px;
+    margin: auto;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px; /* reduced gap */
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+    font-size: 0.9rem;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(56,189,248,0.1);
+}
+
+/* TEXT */
+p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #020617;
+    font-size: 0.85rem;
+}
+
+/* ANIMATION */
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Masthanbee</h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Hi, I'm <span>Masthanbee</span></h1>
+    <p>A passionate B.Tech student focused on coding, prompt engineering, and data structures.</p>
+    <button class="btn" onclick="scrollToSection('contact')">Contact Me</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+    <h2 class="section-title">About Me</h2>
+    <p>
+        Motivated and enthusiastic B.Tech student with strong interest in problem solving,
+        prompt engineering and software development. I enjoy building projects and continuously improving my skills.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid">
+        <div class="card">Prompt Engineering</div>
+        <div class="card">Coding</div>
+        <div class="card">Data Structures</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="hidden">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Built using HTML, CSS, JavaScript and Flask.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="hidden">
+    <h2 class="section-title">Achievements</h2>
+    <div class="card">🏆 1st Prize in Coding Competition</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="hidden">
+    <h2 class="section-title">Contact</h2>
+    <p>Email: pullambasha3250@gmail.com</p>
+    <p>Phone: 8688996110</p>
+</section>
+
+<footer>
+    <p>© 2026 Masthanbee</p>
+</footer>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Floating Chatbot | Smart Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* main homepage content */
+    .home-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #1e2b3c, #2c5368);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2c3e4e;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 3rem 0 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.75rem;
+      padding: 1.8rem;
+      width: 260px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #1f3e48;
+    }
+
+    .card p {
+      color: #4a6272;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1rem;
+      color: #5f7f90;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* ----- CHATBOT FLOATING BUTTON (ICON) ----- */
+    .chatbot-float-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(145deg, #1e6f5c, #289672);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+      z-index: 1000;
+      border: none;
+      color: white;
+      font-size: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .chatbot-float-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(145deg, #145a4b, #1e7e68);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* chatbot panel (hidden by default) */
+    .chatbot-panel {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 360px;
+      max-width: calc(100vw - 40px);
+      height: 500px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1001;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .chatbot-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* header */
+    .chat-header {
+      background: linear-gradient(135deg, #1e6f5c, #289672);
+      padding: 1rem 1.2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: -0.2px;
+    }
+
+    .chat-header span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-chat {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      transition: background 0.2s;
+    }
+
+    .close-chat:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* messages area */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f9fafc;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 22px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user-message {
+      background: #1e6f5c;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot-message {
+      background: #e9eef3;
+      color: #1f2e3a;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .typing-indicator {
+      background: #e9eef3;
+      color: #4a5562;
+      align-self: flex-start;
+      padding: 10px 16px;
+      border-radius: 22px;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: #6c8b9b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: blink 1.2s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+      0%, 60%, 100% { opacity: 0.3; transform: scale(1);}
+      30% { opacity: 1; transform: scale(1.2);}
+    }
+
+    /* input area */
+    .chat-input-area {
+      display: flex;
+      padding: 12px 12px 16px;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 40px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .chat-input-area input:focus {
+      border-color: #289672;
+      box-shadow: 0 0 0 2px rgba(40, 150, 114, 0.2);
+    }
+
+    .send-btn {
+      background: #1e6f5c;
+      border: none;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+
+    .send-btn:hover {
+      background: #0f5546;
+      transform: scale(0.96);
+    }
+
+    /* responsive */
+    @media (max-width: 500px) {
+      .chatbot-panel {
+        width: 92vw;
+        right: 4vw;
+        bottom: 90px;
+        height: 480px;
+      }
+      .chatbot-float-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+        bottom: 20px;
+        right: 20px;
+      }
+      .home-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="home-container">
+  <div class="hero">
+    <h1>✨ Welcome to InsightFlow</h1>
+    <p>Your intelligent companion for instant answers & ideas. Click the floating chat icon to start a conversation.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Smart Answers</h3>
+      <p>Ask anything — from quick facts to creative advice, our AI brain delivers.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Fast & Light</h3>
+      <p>Real-time responses right inside the bubble. No page reloads, no clutter.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>Always Learning</h3>
+      <p>Enhanced knowledge base to help you explore new topics every day.</p>
+    </div>
+  </div>
+  <div style="background: #ffffffaa; border-radius: 2rem; padding: 1.5rem; text-align: center; margin-top: 1rem;">
+    <p style="color: #2c5f6e;">💡 <strong>Try the chatbot</strong> — Tap the green bubble at the bottom right. Ask anything like "What's the weather?" or "Tell me a joke"</p>
+  </div>
+  <footer>
+    © 2025 InsightFlow — Your AI assistant is just one click away 💬
+  </footer>
+</div>
+
+<!-- Floating Chatbot Icon Button -->
+<button class="chatbot-float-btn" id="chatbotIconBtn" aria-label="Open Chatbot Assistant">
+  💬
+</button>
+
+<!-- Chatbot panel (hidden initially) -->
+<div class="chatbot-panel" id="chatbotPanel">
+  <div class="chat-header">
+    <span>🤖 <span style="margin-left: 5px;">Ask me anything</span></span>
+    <button class="close-chat" id="closeChatBtn" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot-message">
+      👋 Hello! I'm your smart assistant. Ask me questions, get instant answers, or just say hi!
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+    <button class="send-btn" id="sendMsgBtn">➤</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const floatBtn = document.getElementById('chatbotIconBtn');
+    const panel = document.getElementById('chatbotPanel');
+    const closeBtn = document.getElementById('closeChatBtn');
+    const messagesContainer = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendMsgBtn');
+
+    // helper: scroll to bottom
+    function scrollToBottom() {
+      if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }
+
+    // show typing indicator
+    let typingTimeout = null;
+    function showTypingIndicator() {
+      // remove existing typing indicator if any
+      const existingTyping = document.querySelector('.typing-indicator');
+      if (existingTyping) existingTyping.remove();
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing-indicator';
+      typingDiv.id = 'tempTypingInd';
+      typingDiv.innerHTML = '<span></span><span></span><span></span> Just thinking...';
+      messagesContainer.appendChild(typingDiv);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const typingDiv = document.getElementById('tempTypingInd');
+      if (typingDiv) typingDiv.remove();
+    }
+
+    // append message to chat (user or bot)
+    function appendMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender === 'user' ? 'user-message' : 'bot-message'}`;
+      messageDiv.textContent = text;
+      messagesContainer.appendChild(messageDiv);
+      scrollToBottom();
+    }
+
+    // generate a thoughtful answer based on user input (simulated intelligence)
+    function getBotReply(userMessage) {
+      const msg = userMessage.trim().toLowerCase();
+      // Simple pattern-based response with variety
+      if (msg.includes('hello') || msg.includes('hi') || msg === 'hey') {
+        return "Hey there! 😊 How can I brighten your day? Ask me anything!";
+      }
+      if (msg.includes('how are you')) {
+        return "I'm just a bunch of code, but I'm feeling exceptionally helpful today! What about you?";
+      }
+      if (msg.includes('weather') || msg.includes('temperature')) {
+        return "I can't check real-time weather yet 🌤️, but you can type 'sunny vibes' to get a fun weather fact! (It's always sunny in my circuit dreams.)";
+      }
+      if (msg.includes('joke') || msg.includes('funny')) {
+        return "Why don't scientists trust atoms? Because they make up everything! 😂 Want another one?";
+      }
+      if (msg.includes('name') || msg.includes('who are you')) {
+        return "I'm Spark ⚡, your interactive AI buddy built right into this page. No server needed — but full of charm!";
+      }
+      if (msg.includes('help') || msg.includes('support')) {
+        return "Sure! You can ask me about facts, definitions, creative ideas, or general knowledge. Try 'what is AI?' or 'give me a recipe idea'.";
+      }
+      if (msg.includes('love') || msg.includes('awesome')) {
+        return "Aww, you're awesome too! ❤️ Keep exploring, and let me know how I can assist further.";
+      }
+      if (msg.includes('what is') || msg.includes('define') || msg.includes('meaning')) {
+        if (msg.includes('ai')) return "AI (Artificial Intelligence) is the simulation of human intelligence in machines. I'm a tiny example!";
+        if (msg.includes('html')) return "HTML stands for HyperText Markup Language — the skeleton of every webpage.";
+        if (msg.includes('css')) return "CSS is Cascading Style Sheets — what makes webpages look gorgeous!";
+        return "That's a great question! Could you be more specific? I can answer about tech, trivia, or life tips.";
+      }
+      if (msg.includes('recipe') || msg.includes('cook')) {
+        return "Quick recipe idea: Avocado toast with cherry tomatoes and a sprinkle of salt & pepper. Tasty and healthy! 🥑";
+      }
+      if (msg.includes('thank')) {
+        return "You're very welcome! 🌟 Happy to help anytime. Just tap the icon whenever you need me.";
+      }
+      if (msg.includes('bye') || msg.includes('goodbye')) {
+        return "Bye for now! Feel free to chat again whenever you need assistance. Have a wonderful day! 👋";
+      }
+      // default creative fallback
+      const fallbacks = [
+        `Interesting thought! 🤔 I'm still learning, but you can ask me things like "Tell me a fact" or "What's 2+2?"`,
+        `Hmm, I'm not 100% sure about that. But I can tell you a fun fact: Octopuses have three hearts! 💙`,
+        `That's a curious one! I'd love to help more — try asking about space, science, or motivation.`,
+        `Did you know? The first computer bug was an actual moth. 🦋 Now, how can I help with your question?`
+      ];
+      return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    }
+
+    // main answer generating with "typing" simulation
+    async function sendUserMessage(messageText) {
+      if (!messageText.trim()) return;
+
+      // disable input & button temporarily to avoid spamming
+      chatInput.disabled = true;
+      sendBtn.disabled = true;
+      chatInput.style.opacity = '0.6';
+      sendBtn.style.opacity = '0.6';
+
+      // display user message
+      appendMessage(messageText, 'user');
+
+      // show typing effect
+      showTypingIndicator();
+
+      // simulate network/delay for realism (300-800ms)
+      const replyText = getBotReply(messageText);
+      await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 400));
+
+      removeTypingIndicator();
+      appendMessage(replyText, 'bot');
+
+      // re-enable
+      chatInput.disabled = false;
+      sendBtn.disabled = false;
+      chatInput.style.opacity = '1';
+      sendBtn.style.opacity = '1';
+      chatInput.focus();
+    }
+
+    // handle send event
+    function handleSend() {
+      const rawMessage = chatInput.value;
+      if (rawMessage.trim() === "") return;
+      const userMsg = rawMessage.trim();
+      chatInput.value = ""; // clear input
+      sendUserMessage(userMsg);
+    }
+
+    // open panel with fresh conv stays but no auto-scroll issues
+    function openChatPanel() {
+      panel.classList.add('open');
+      // Focus input after panel opens (micro-delay for transition, but fine)
+      setTimeout(() => {
+        chatInput.focus();
+        scrollToBottom();
+      }, 100);
+    }
+
+    function closeChatPanel() {
+      panel.classList.remove('open');
+      // optional: remove focus from input
+      if (document.activeElement === chatInput) chatInput.blur();
+    }
+
+    // toggle (but we prefer open on icon click, close via X only)
+    floatBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (panel.classList.contains('open')) {
+        closeChatPanel();
+      } else {
+        openChatPanel();
+      }
+    });
+
+    closeBtn.addEventListener('click', () => {
+      closeChatPanel();
+    });
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    // optional: clicking outside panel does not close (user expects X), but we keep simple behaviour.
+    // prevent background scroll when chatting on mobile? not necessary.
+    // also avoid closing when clicking inside panel content.
+    panel.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    // make sure to not accidentally close when clicking inside chat inner elements (bubbling safe)
+    // Also we want to make initial page fully interactive.
+    console.log("Chatbot UI ready — click the chat bubble to start!");
+
+    // small QoL: if user focuses on the input while chat closed? No, but we don't auto-open.
+    // Additional: prefill input focus after open.
+    // Reset any remaining state from earlier.
+    // For nicer user experience: clear the typing indicator on panel close if any.
+    window.addEventListener('click', function(e) {
+      // do nothing - we don't close on outside click to avoid frustration.
+      // but we can keep a nice behavior: user controls open/close only via float or X
+    });
+
+    // adjust on orientation/resize to keep panel properly positioned
+    window.addEventListener('resize', () => {
+      if (panel.classList.contains('open')) {
+        // reapply scroll if needed
+        scrollToBottom();
+      }
+    });
+
+    // also add first-time hint after 1.5 sec? not needed but shows friendly
+    setTimeout(() => {
+      if (!localStorage.getItem('chatHintShown')) {
+        // Optional small console nudge, but we don't want to alert
+        // silently update nothing, but we can set flag
+        localStorage.setItem('chatHintShown', 'true');
+      }
+    }, 2000);
+  })();
+</script>
+</body>
+</html>

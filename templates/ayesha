@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            color: white;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .info-content h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            padding: 3rem;
+            background: white;
+        }
+
+        .contact-form h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                padding: 2rem;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        /* Form validation styles */
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contact Section -->
+        <div class="contact-wrapper">
+            <!-- Left Side - Contact Info -->
+            <div class="contact-info">
+                <h2>Let's Connect</h2>
+                <p>I'd love to hear from you! Whether you have a question about my work, want to collaborate, or just want to say hello, feel free to reach out.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div class="info-content">
+                        <h4>Email</h4>
+                        <p>your.email@example.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📱</div>
+                    <div class="info-content">
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h4>Location</h4>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" target="_blank">📘</a>
+                    <a href="#" target="_blank">🐦</a>
+                    <a href="#" target="_blank">💼</a>
+                    <a href="#" target="_blank">🐙</a>
+                </div>
+            </div>
+
+            <!-- Right Side - Contact Form -->
+            <div class="contact-form">
+                <h2>Send me a message</h2>
+                <p>I'll get back to you as soon as possible</p>
+                
+                <!-- Alert Messages -->
+                <div id="alert-success" class="alert alert-success">
+                    ✅ Thank you! Your message has been sent successfully.
+                </div>
+                
+                <div id="alert-error" class="alert alert-error">
+                    ❌ Oops! Something went wrong. Please try again.
+                </div>
+                
+                <div id="alert-info" class="alert alert-info">
+                    ℹ️ Please fill in all required fields.
+                </div>
+                
+                <!-- Contact Form -->
+                <form id="contactForm" method="POST" action="/contact">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                        <div class="error-message" id="subject-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <div class="error-message" id="message-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hide all alerts initially
+        document.getElementById('alert-success').style.display = 'none';
+        document.getElementById('alert-error').style.display = 'none';
+        document.getElementById('alert-info').style.display = 'none';
+        
+        // Check for URL parameters (from Flask flash messages)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === 'true') {
+            document.getElementById('alert-success').style.display = 'block';
+            // Clear form if submission was successful
+            document.getElementById('contactForm').reset();
+            // Scroll to alert
+            document.getElementById('alert-success').scrollIntoView({ behavior: 'smooth' });
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('alert-success').style.display = 'none';
+                // Remove success parameter from URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 5000);
+        } else if (urlParams.get('error') === 'true') {
+            document.getElementById('alert-error').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('alert-error').style.display = 'none';
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 5000);
+        }
+        
+        // Form validation and submission
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Real-time validation
+        function validateField(field, value) {
+            const errorElement = document.getElementById(`${field}-error`);
+            
+            switch(field) {
+                case 'name':
+                    if (!value.trim()) {
+                        errorElement.textContent = 'Name is required';
+                        return false;
+                    } else if (value.trim().length < 2) {
+                        errorElement.textContent = 'Name must be at least 2 characters';
+                        return false;
+                    } else {
+                        errorElement.textContent = '';
+                        return true;
+                    }
+                    
+                case 'email':
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!value.trim()) {
+                        errorElement.textContent = 'Email is required';
+                        return false;
+                    } else if (!emailRegex.test(value)) {
+                        errorElement.textContent = 'Please enter a valid email address';
+                        return false;
+                    } else {
+                        errorElement.textContent = '';
+                        return true;
+                    }
+                    
+                case 'subject':
+                    if (!value.trim()) {
+                        errorElement.textContent = 'Subject is required';
+                        return false;
+                    } else if (value.trim().length < 3) {
+                        errorElement.textContent = 'Subject must be at least 3 characters';
+                        return false;
+                    } else {
+                        errorElement.textContent = '';
+                        return true;
+                    }
+                    
+                case 'message':
+                    if (!value.trim()) {
+                        errorElement.textContent = 'Message is required';
+                        return false;
+                    } else if (value.trim().length < 10) {
+                        errorElement.textContent = 'Message must be at least 10 characters';
+                        return false;
+                    } else {
+                        errorElement.textContent = '';
+                        return true;
+                    }
+                    
+                default:
+                    return true;
+            }
+        }
+        
+        // Add real-time validation listeners
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        
+        nameInput.addEventListener('input', (e) => validateField('name', e.target.value));
+        emailInput.addEventListener('input', (e) => validateField('email', e.target.value));
+        subjectInput.addEventListener('input', (e) => validateField('subject', e.target.value));
+        messageInput.addEventListener('input', (e) => validateField('message', e.target.value));
+        
+        // Form submission with AJAX (optional - for better UX)
+        form.addEventListener('submit', async (e) => {
+            // Validate all fields before submission
+            const isNameValid = validateField('name', nameInput.value);
+            const isEmailValid = validateField('email', emailInput.value);
+            const isSubjectValid = validateField('subject', subjectInput.value);
+            const isMessageValid = validateField('message', messageInput.value);
+            
+            if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
+                e.preventDefault();
+                document.getElementById('alert-info').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('alert-info').style.display = 'none';
+                }, 3000);
+                return;
+            }
+            
+            // Show loading state
+            if (!e.defaultPrevented) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner"></span>Sending...';
+            }
+        });
+        
+        // Reset button state if page loads with form data
+        window.addEventListener('load', () => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Send Message';
+        });
+        
+        // Character counter for message
+        const charCounter = document.createElement('div');
+        charCounter.style.cssText = 'font-size: 0.75rem; color: #666; margin-top: 0.25rem; text-align: right;';
+        messageInput.parentNode.appendChild(charCounter);
+        
+        messageInput.addEventListener('input', () => {
+            const remaining = 500 - messageInput.value.length;
+            charCounter.textContent = `${messageInput.value.length}/500 characters`;
+            if (remaining < 0) {
+                charCounter.style.color = '#dc3545';
+            } else {
+                charCounter.style.color = '#666';
+            }
+        });
+        
+        // Limit message length
+        messageInput.addEventListener('keydown', (e) => {
+            if (messageInput.value.length >= 500 && e.key !== 'Backspace' && e.key !== 'Delete') {
+                e.preventDefault();
+            }
+        });
+        
+        // Auto-save form data to localStorage (optional feature)
+        function autoSaveForm() {
+            const formData = {
+                name: nameInput.value,
+                email: emailInput.value,
+                subject: subjectInput.value,
+                message: messageInput.value,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('contactFormDraft', JSON.stringify(formData));
+        }
+        
+        // Load saved draft
+        function loadSavedDraft() {
+            const saved = localStorage.getItem('contactFormDraft');
+            if (saved) {
+                const formData = JSON.parse(saved);
+                const savedTime = new Date(formData.timestamp);
+                const now = new Date();
+                const hoursDiff = (now - savedTime) / (1000 * 60 * 60);
+                
+                // Only load draft if less than 24 hours old
+                if (hoursDiff < 24) {
+                    if (confirm('You have a saved draft. Would you like to load it?')) {
+                        nameInput.value = formData.name;
+                        emailInput.value = formData.email;
+                        subjectInput.value = formData.subject;
+                        messageInput.value = formData.message;
+                    }
+                }
+                localStorage.removeItem('contactFormDraft');
+            }
+        }
+        
+        // Auto-save on input
+        nameInput.addEventListener('input', autoSaveForm);
+        emailInput.addEventListener('input', autoSaveForm);
+        subjectInput.addEventListener('input', autoSaveForm);
+        messageInput.addEventListener('input', autoSaveForm);
+        
+        // Clear draft on successful submission
+        if (urlParams.get('success') === 'true') {
+            localStorage.removeItem('contactFormDraft');
+        }
+        
+        // Load draft on page load
+        loadSavedDraft();
+    </script>
+</body>
+</html>
